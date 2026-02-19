@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solicitação de Criação de Arte - ABERJ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .form-section { background: white; padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        .section-title { font-size: 1.25rem; font-weight: 600; color: #1e3a8a; margin-bottom: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .input-text { width: 100%; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.5rem; margin-top: 0.25rem; focus:ring-blue-500 focus:border-blue-500; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #4b5563; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased p-4 md:p-8">
+<div class="max-w-4xl mx-auto">
+<!-- Header -->
+<div class="text-center mb-8">
+<h1 class="text-3xl font-bold text-blue-900 mb-2">📌 FORMULÁRIO OFICIAL</h1>
+<h2 class="text-xl font-semibold text-gray-700">SOLICITAÇÃO DE CRIAÇÃO DE ARTE</h2>
+<p class="text-gray-500 mt-1">Associação de Bancos no Estado do Rio de Janeiro – ABERJ</p>
+</div>
+<!-- Warning Box -->
+<div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 rounded-r shadow-sm">
+<div class="flex">
+<div class="flex-shrink-0">
+<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div class="ml-3">
+<h3 class="text-sm font-bold text-yellow-800">⚠️ OBSERVAÇÃO IMPORTANTE</h3>
+<div class="mt-2 text-sm text-yellow-700">
+<p>Solicitações enviadas sem <strong>objetivo claro</strong>, <strong>público-alvo definido</strong> ou <strong>texto final aprovado</strong> não serão produzidas.</p>
+<p class="mt-2 font-semibold italic">"Design é tradução estratégica, não improviso."</p>
+</div>
+</div>
+</div>
+</div>
+<form class="space-y-6" id="artForm" novalidate="">
+<!-- 0. MODO TESTE (opcional) -->
+<div class="form-section">
+<h3 class="section-title">0. MODO TESTE (opcional)</h3>
+<p class="text-sm text-gray-600 mb-4">
+        Marque <b>Sim</b> para testar o fluxo e gerar o PDF sem precisar preencher os campos obrigatórios.
+    </p>
+<div class="flex items-center gap-6">
+<label class="inline-flex items-center gap-2">
+<input checked="" class="checkbox-custom" name="modo_teste" type="radio" value="Nao"/>
+<span class="text-sm text-gray-700">Não</span>
+</label>
+<label class="inline-flex items-center gap-2">
+<input class="checkbox-custom" name="modo_teste" type="radio" value="Sim"/>
+<span class="text-sm text-gray-700">Sim (pular obrigatórios)</span>
+</label>
+</div>
+<div class="hidden mt-4 p-3 rounded-md bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm" id="testModeBanner">
+<b>Modo teste ativado:</b> campos obrigatórios foram desativados temporariamente.
+    </div>
+</div>
+<!-- 1. IDENTIFICAÇÃO -->
+<div class="form-section">
+<h3 class="section-title">1. IDENTIFICAÇÃO</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Solicitante *</label>
+<input class="input-text" name="solicitante" placeholder="Seu nome completo" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Área / Projeto *</label>
+<input class="input-text" name="area" placeholder="Ex: Marketing / Evento Anual" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Data da solicitação *</label>
+<input class="input-text" name="data_solicitacao" required="" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Data limite de entrega *</label>
+<input class="input-text" name="data_limite" required="" type="date"/>
+</div>
+<div class="md:col-span-2 mt-2">
+<label class="block text-sm font-medium text-gray-700 mb-2">Urgência *</label>
+<div class="flex flex-wrap gap-4">
+<label class="checkbox-label"><input class="text-blue-600 focus:ring-blue-500" name="urgencia" required="" type="radio" value="Normal"/> Normal</label>
+<label class="checkbox-label"><input class="text-blue-600 focus:ring-blue-500" name="urgencia" type="radio" value="Prioridade"/> Prioridade</label>
+<label class="checkbox-label"><input class="text-blue-600 focus:ring-blue-500" id="radioUrgente" name="urgencia" type="radio" value="Urgente"/> Urgente</label>
+</div>
+</div>
+<div class="md:col-span-2 hidden" id="divJustificativa">
+<label class="block text-sm font-medium text-gray-700">Justificativa (se urgente) *:</label>
+<textarea class="input-text" name="justificativa" placeholder="Explique por que é urgente..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- 2. TIPO DE MATERIAL -->
+<div class="form-section">
+<h3 class="section-title">2. TIPO DE MATERIAL <span class="text-sm font-normal text-gray-500">(Marque uma ou mais opções)</span></h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Post Instagram"/> Post Instagram</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Carrossel"/> Carrossel</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Story"/> Story</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Banner site"/> Banner site</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="PPT"/> PPT</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Landing Page"/> Landing Page</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Folder digital"/> Folder digital</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="E-mail marketing"/> E-mail marketing</label>
+<label class="checkbox-label"><input name="tipo_material" type="checkbox" value="Cartaz"/> Cartaz</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="tipo_material_outro" placeholder="Especifique" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Dimensão / especificação técnica:</label>
+<input class="input-text" name="dimensao" placeholder="Ex: 1080x1080px" type="text"/>
+</div>
+</div>
+</div>
+<!-- 3. TIPO DE AÇÃO / EVENTO -->
+<div class="form-section">
+<h3 class="section-title">3. TIPO DE AÇÃO / EVENTO</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Curso Online"/> Curso Online</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Curso Presencial"/> Curso Presencial</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Webinário"/> Webinário</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Seminário"/> Seminário</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Serviço (locação/ouvidoria/trilhas)"/> Serviço (locação / ouvidoria / trilhas)</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Campanha institucional"/> Campanha institucional</label>
+<label class="checkbox-label"><input name="tipo_acao" type="checkbox" value="Produto Premium"/> Produto Premium</label>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="tipo_acao_outro" placeholder="Especifique" type="text"/>
+</div>
+</div>
+<!-- 4. OBJETIVO DA PEÇA -->
+<div class="form-section">
+<h3 class="section-title">4. OBJETIVO DA PEÇA <span class="text-sm font-normal text-gray-500">(O que esta arte precisa gerar?)</span></h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Inscrição"/> Inscrição</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Venda"/> Venda</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Posicionamento"/> Posicionamento</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Autoridade"/> Autoridade</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Engajamento"/> Engajamento</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Conversão para link"/> Conversão para link</label>
+<label class="checkbox-label"><input name="objetivo" type="checkbox" value="Divulgação simples"/> Divulgação simples</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="objetivo_outro" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Resultado esperado em uma frase: *</label>
+<input class="input-text" name="resultado_esperado" placeholder="Ex: Conseguir 50 inscritos" required="" type="text"/>
+</div>
+</div>
+</div>
+<!-- 5. PÚBLICO-ALVO -->
+<div class="form-section">
+<h3 class="section-title">5. PÚBLICO-ALVO</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Cargo / Função:</label>
+<input class="input-text" name="publico_cargo" placeholder="Ex: Analistas e Gerentes" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Setor:</label>
+<input class="input-text" name="publico_setor" placeholder="Ex: RH, Financeiro" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Nível predominante:</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="Operacional"/> Operacional</label>
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="Coordenação"/> Coordenação</label>
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="Gerência"/> Gerência</label>
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="Diretoria"/> Diretoria</label>
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="C-Level"/> C-Level</label>
+<label class="checkbox-label"><input name="publico_nivel" type="radio" value="Misto"/> Misto</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Perfil predominante:</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Técnico"/> Técnico</label>
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Estratégico"/> Estratégico</label>
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Institucional"/> Institucional</label>
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Inspiracional"/> Inspiracional</label>
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Comercial"/> Comercial</label>
+<label class="checkbox-label"><input name="publico_perfil" type="radio" value="Acadêmico"/> Acadêmico</label>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. TEXTO BASE -->
+<div class="form-section">
+<h3 class="section-title">6. TEXTO BASE <span class="text-red-600">(OBRIGATÓRIO)</span></h3>
+<p class="text-sm text-gray-500 mb-2">Inserir aqui o texto completo já revisado. (Se não estiver pronto, não solicitar arte.)</p>
+<textarea class="input-text resize-y" name="texto_base" placeholder="Cole o texto revisado aqui..." required="" rows="5"></textarea>
+</div>
+<!-- 7. DESTAQUE PRINCIPAL -->
+<div class="form-section">
+<h3 class="section-title">7. DESTAQUE PRINCIPAL <span class="text-sm font-normal text-gray-500">(O que deve chamar mais atenção?)</span></h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Data"/> Data</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Nome do evento"/> Nome do evento</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Benefício"/> Benefício</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Certificação"/> Certificação</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Vagas limitadas"/> Vagas limitadas</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Desconto"/> Desconto</label>
+<label class="checkbox-label"><input name="destaque" type="checkbox" value="Palestrante"/> Palestrante</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="destaque_outro" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Frase de destaque:</label>
+<input class="input-text" name="frase_destaque" placeholder="Ex: Últimas vagas!" type="text"/>
+</div>
+</div>
+</div>
+<!-- 8. ELEMENTOS IMPRESCINDÍVEIS -->
+<div class="form-section">
+<h3 class="section-title">8. ELEMENTOS IMPRESCINDÍVEIS <span class="text-sm font-normal text-gray-500">(NÃO ALTERAR)</span></h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Logomarca"/> Logomarca</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Cores institucionais"/> Cores institucionais</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Patrocinador"/> Patrocinador</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="QR Code"/> QR Code</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Hashtag oficial"/> Hashtag oficial</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Selo certificação"/> Selo certificação</label>
+<label class="checkbox-label"><input name="elementos" type="checkbox" value="Data fixa"/> Data fixa</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="elementos_outro" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Especificar detalhes obrigatórios:</label>
+<input class="input-text" name="detalhes_obrigatorios" placeholder="Ex: Usar logo fundo transparente" type="text"/>
+</div>
+</div>
+</div>
+<!-- 9. O QUE NÃO DEVE APARECER -->
+<div class="form-section">
+<h3 class="section-title">9. O QUE NÃO DEVE APARECER</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Ícones literais"/> Ícones literais (telefone, fone etc.)</label>
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Banco de imagem genérico"/> Banco de imagem genérico</label>
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Visual infantil"/> Visual infantil</label>
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Fundo claro"/> Fundo claro</label>
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Visual informal"/> Visual informal</label>
+<label class="checkbox-label"><input name="nao_aparecer" type="checkbox" value="Excesso de texto"/> Excesso de texto</label>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Outro:</label>
+<input class="input-text" name="nao_aparecer_outro" type="text"/>
+</div>
+</div>
+<!-- 10. TOM DA COMUNICAÇÃO -->
+<div class="form-section">
+<h3 class="section-title">10. TOM DA COMUNICAÇÃO</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Premium"/> Premium</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Técnico"/> Técnico</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Moderno"/> Moderno</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Institucional"/> Institucional</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Inspirador"/> Inspirador</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Minimalista"/> Minimalista</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Forte/Impactante"/> Forte / Impactante</label>
+<label class="checkbox-label"><input name="tom" type="checkbox" value="Discreto"/> Discreto</label>
+</div>
+</div>
+<!-- 11. REFERÊNCIAS -->
+<div class="form-section">
+<h3 class="section-title">11. REFERÊNCIAS (SE HOUVER)</h3>
+<div>
+<label class="block text-sm font-medium text-gray-700">Link ou descrever exemplo:</label>
+<input class="input-text" name="referencias" placeholder="Cole URLs de referências aqui" type="text"/>
+</div>
+</div>
+<!-- 12. APROVAÇÃO -->
+<div class="form-section">
+<h3 class="section-title">12. APROVAÇÃO</h3>
+<div>
+<label class="block text-sm font-medium text-gray-700">Responsável final pela aprovação: *</label>
+<input class="input-text" name="aprovacao" placeholder="Nome do aprovador" required="" type="text"/>
+</div>
+</div>
+<!-- PDF Settings & Submit -->
+<div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mt-8">
+<h3 class="text-lg font-semibold text-gray-800 mb-4">Geração de PDF</h3>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700">Nome do arquivo (opcional)</label>
+<input class="input-text" id="pdfFileName" placeholder="Ex: solicitacao-arte-aberj" type="text"/>
+<p class="text-xs text-gray-500 mt-1">Se você deixar em branco, o nome será gerado automaticamente.</p>
+</div>
+<button class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-lg shadow transition duration-200 text-lg" type="submit">
+                    📄 Gerar PDF da Solicitação
+                </button>
+</div>
+</form>
+<!-- Custom Modal for UI Feedback -->
+<div class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50" id="successModal">
+<div class="bg-white p-8 rounded-lg shadow-xl max-w-sm w-full text-center">
+<div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+<svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-gray-900 mb-2">Pronto!</h3>
+<p class="text-sm text-gray-500 mb-6">O PDF foi gerado com as informações preenchidas. Verifique o download do seu navegador.</p>
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded" onclick="closeModal()">
+                    Entendi
+                </button>
+</div>
+</div>
+</div>
+<script>
+
+// ===== MODO TESTE (pular obrigatórios) =====
+const form = document.getElementById('artForm');
+const testModeRadios = document.querySelectorAll('input[name="modo_teste"]');
+const testModeBanner = document.getElementById('testModeBanner');
+
+// Captura todos os campos que eram obrigatórios originalmente
+const requiredFields = Array.from(form.querySelectorAll('input[required], select[required], textarea[required]'));
+requiredFields.forEach(el => { el.dataset.wasRequired = 'true'; });
+
+let testModeEnabled = false;
+
+function setTestMode(enabled) {
+    testModeEnabled = enabled;
+    form.noValidate = enabled; // desliga validação nativa do navegador
+
+    requiredFields.forEach(el => {
+        if (enabled) {
+            el.required = false;
+        } else {
+            el.required = (el.dataset.wasRequired === 'true');
+        }
+    });
+
+    if (testModeBanner) {
+        testModeBanner.classList.toggle('hidden', !enabled);
+    }
+
+    // Se justificativa estiver visível, garante que não fique obrigatória no modo teste
+    const justificativaInput = document.querySelector('[name="justificativa"]');
+    if (enabled && justificativaInput) justificativaInput.required = false;
+
+    // Se URGENTE estiver marcado, justificativa vira obrigatória (exceto no modo teste)
+    const urg = document.querySelector('input[name="urgencia"]:checked')?.value;
+    if (!enabled && justificativaInput) {
+        justificativaInput.required = (urg === 'Urgente');
+    }
+}
+
+testModeRadios.forEach(r => {
+    r.addEventListener('change', () => {
+        const enabled = (document.querySelector('input[name="modo_teste"]:checked')?.value === 'Sim');
+        setTestMode(enabled);
+    });
+});
+
+// Estado inicial
+setTestMode(false);
+
+        // Toggle Justificativa field visibility
+        const radiosUrgencia = document.querySelectorAll('input[name="urgencia"]');
+        const divJustificativa = document.getElementById('divJustificativa');
+        
+        radiosUrgencia.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if(e.target.value === 'Urgente') {
+                    divJustificativa.classList.remove('hidden');
+                    const j = document.querySelector('[name="justificativa"]');
+                    if (j) j.required = !testModeEnabled;
+                } else {
+                    divJustificativa.classList.add('hidden');
+                    const j = document.querySelector('[name="justificativa"]');
+                    if (j) j.required = false;
+                }
+            });
+        });
+
+        // Helper functions
+        function getVal(name) {
+            const el = document.querySelector(`[name="${name}"]`);
+            return el ? el.value.trim() : '';
+        }
+
+        function getRadioVal(name) {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? el.value : 'Não informado';
+        }
+
+        function getCheckboxesVals(name, outroName = null) {
+            const els = document.querySelectorAll(`input[name="${name}"]:checked`);
+            let vals = Array.from(els).map(el => el.value);
+            
+            if (outroName) {
+                const outroVal = getVal(outroName);
+                if (outroVal) vals.push(`Outro: ${outroVal}`);
+            }
+            
+            return vals.length > 0 ? vals.join(', ') : 'Nenhum selecionado';
+        }
+
+        // Form Submit Logic (Gerar PDF)
+        document.getElementById('artForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validação nativa (desligada no modo teste)
+            if (!testModeEnabled) {
+                const f = document.getElementById('artForm');
+                if (f && !f.checkValidity()) {
+                    f.reportValidity();
+                    return;
+                }
+            }
+
+
+            const solicitante = getVal('solicitante');
+            const area = getVal('area');
+
+            // Construção do conteúdo (texto) do PDF
+            let body = `FORMULÁRIO OFICIAL – SOLICITAÇÃO DE CRIAÇÃO DE ARTE (ABERJ)\n`;
+            body += `======================================================\n\n`;
+
+            body += `1. IDENTIFICAÇÃO\n`;
+            body += `- Solicitante: ${solicitante}\n`;
+            body += `- Área / Projeto: ${area}\n`;
+            body += `- Data da solicitação: ${getVal('data_solicitacao')}\n`;
+            body += `- Data limite de entrega: ${getVal('data_limite')}\n`;
+            body += `- Urgência: ${getRadioVal('urgencia')}\n`;
+            if (getRadioVal('urgencia') === 'Urgente') {
+                body += `- Justificativa: ${getVal('justificativa')}\n`;
+            }
+            body += `\n`;
+
+            body += `2. TIPO DE MATERIAL\n`;
+            body += `- Selecionados: ${getCheckboxesVals('tipo_material', 'tipo_material_outro')}\n`;
+            body += `- Dimensão / Técnica: ${getVal('dimensao') || 'N/A'}\n\n`;
+
+            body += `3. TIPO DE AÇÃO / EVENTO\n`;
+            body += `- Selecionados: ${getCheckboxesVals('tipo_acao', 'tipo_acao_outro')}\n\n`;
+
+            body += `4. OBJETIVO DA PEÇA\n`;
+            body += `- Selecionados: ${getCheckboxesVals('objetivo', 'objetivo_outro')}\n`;
+            body += `- Resultado esperado: ${getVal('resultado_esperado')}\n\n`;
+
+            body += `5. PÚBLICO-ALVO\n`;
+            body += `- Cargo/Função: ${getVal('publico_cargo') || 'N/A'}\n`;
+            body += `- Setor: ${getVal('publico_setor') || 'N/A'}\n`;
+            body += `- Nível: ${getRadioVal('publico_nivel')}\n`;
+            body += `- Perfil: ${getRadioVal('publico_perfil')}\n\n`;
+
+            body += `6. TEXTO BASE\n`;
+            body += `------------------------------------------------------\n`;
+            body += `${getVal('texto_base')}\n`;
+            body += `------------------------------------------------------\n\n`;
+
+            body += `7. DESTAQUE PRINCIPAL\n`;
+            body += `- Selecionados: ${getCheckboxesVals('destaque', 'destaque_outro')}\n`;
+            body += `- Frase de destaque: ${getVal('frase_destaque') || 'N/A'}\n\n`;
+
+            body += `8. ELEMENTOS IMPRESCINDÍVEIS\n`;
+            body += `- Selecionados: ${getCheckboxesVals('elementos', 'elementos_outro')}\n`;
+            body += `- Detalhes obrigatórios: ${getVal('detalhes_obrigatorios') || 'N/A'}\n\n`;
+
+            body += `9. O QUE NÃO DEVE APARECER\n`;
+            body += `- Selecionados: ${getCheckboxesVals('nao_aparecer', 'nao_aparecer_outro')}\n\n`;
+
+            body += `10. TOM DA COMUNICAÇÃO\n`;
+            body += `- Selecionados: ${getCheckboxesVals('tom')}\n\n`;
+
+            body += `11. REFERÊNCIAS\n`;
+            body += `- Links/Exemplos: ${getVal('referencias') || 'N/A'}\n\n`;
+
+            body += `12. APROVAÇÃO\n`;
+            body += `- Responsável final: ${getVal('aprovacao')}\n`;
+
+            // Nome do arquivo
+            const customName = (document.getElementById('pdfFileName')?.value || '').trim();
+            const autoName = `solicitacao-arte_${(area || 'area').toLowerCase()}_${(solicitante || 'solicitante').toLowerCase()}`;
+            const rawName = (customName || autoName);
+
+            // Sanitizar para nome de arquivo
+            const fileName = rawName
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')     // remove acentos
+                .replace(/[^a-zA-Z0-9\-_]+/g, '-')                   // troca caracteres especiais
+                .replace(/-+/g, '-')                                 // remove duplicados
+                .replace(/^-|-$/g, '')                               // remove hifens nas pontas
+                .slice(0, 80) || 'solicitacao-arte';
+
+            // Gerar PDF mantendo a mesma fonte (renderizando HTML com Inter)
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+            const margin = 28;
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const printableWidth = pageWidth - margin * 2;
+
+            // Cria um "preview" HTML offscreen (com a mesma fonte do formulário) e renderiza em imagem
+            let preview = document.getElementById('pdfPreview');
+            if (!preview) {
+                preview = document.createElement('div');
+                preview.id = 'pdfPreview';
+                preview.style.position = 'fixed';
+                preview.style.left = '-10000px';
+                preview.style.top = '0';
+                preview.style.width = '794px'; // ~A4 em 96dpi
+                preview.style.background = 'white';
+                preview.style.padding = '24px';
+                preview.style.color = '#111827';
+                preview.style.fontFamily = "'Inter', sans-serif";
+                preview.style.lineHeight = '1.35';
+                document.body.appendChild(preview);
+            }
+
+            // Monta HTML (preserva quebras de linha do body)
+            const escapeHtml = (s) => (s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            const bodyHtml = escapeHtml(body).replace(/
+/g, '<br>');
+
+            preview.innerHTML = `
+                <div style="font-size:18px;font-weight:700;color:#1e3a8a;margin-bottom:10px;">
+                    FORMULÁRIO OFICIAL – SOLICITAÇÃO DE CRIAÇÃO DE ARTE (ABERJ)
+                </div>
+                <div style="font-size:12px;color:#6b7280;margin-bottom:18px;">
+                    Gerado em: ${new Date().toLocaleString('pt-BR')}
+                </div>
+                <div style="font-size:12px;">
+                    ${bodyHtml}
+                </div>
+            `;
+
+            // Renderiza para canvas e coloca no PDF (com paginação automática)
+            html2canvas(preview, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    const imgWidth = printableWidth;
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                    let heightLeft = imgHeight;
+
+                    // Primeira página
+                    doc.addImage(imgData, 'PNG', margin, margin, imgWidth, imgHeight);
+                    heightLeft -= (pageHeight - margin * 2);
+
+                    // Páginas seguintes (recorta usando deslocamento Y negativo)
+                    while (heightLeft > 0) {
+                        doc.addPage();
+                        const positionY = margin - (imgHeight - heightLeft);
+                        doc.addImage(imgData, 'PNG', margin, positionY, imgWidth, imgHeight);
+                        heightLeft -= (pageHeight - margin * 2);
+                    }
+
+                    doc.save(`${fileName}.pdf`);
+
+                    // Mostrar feedback visual (só depois de salvar)
+                    document.getElementById('successModal').classList.remove('hidden');
+                })
+                .catch(err => {
+                    console.error('Erro ao gerar PDF:', err);
+                    alert('Não foi possível gerar o PDF. Tente novamente.');
+                });
+
+            return; // evita seguir fluxo antes do PDF finalizar
+
+
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
